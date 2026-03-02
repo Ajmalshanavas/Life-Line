@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Donor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body>
+<div class="card-body">
+    <h4 class="card-title">Edit Donor</h4>
+    <form method="POST" action="{% url 'update_donor' donor_id=data.id %}" enctype="multipart/form-data" class="forms-sample" id="editDonorForm">
+        {% csrf_token %}
+        <div class="row">
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ data.name }}" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ data.email }}">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" class="form-control" value="{{ data.phone }}" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" class="form-control" value="{{ data.age }}" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select name="blood_group" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        <option {% if data.blood_group == "A+" %}selected{% endif %}>A+</option>
+                        <option {% if data.blood_group == "A-" %}selected{% endif %}>A-</option>
+                        <option {% if data.blood_group == "B+" %}selected{% endif %}>B+</option>
+                        <option {% if data.blood_group == "B-" %}selected{% endif %}>B-</option>
+                        <option {% if data.blood_group == "O+" %}selected{% endif %}>O+</option>
+                        <option {% if data.blood_group == "O-" %}selected{% endif %}>O-</option>
+                        <option {% if data.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+                        <option {% if data.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Gender</label><br>
+                    <input type="radio" name="gender" value="Male" {% if data.gender == "Male" %}checked{% endif %}> Male &nbsp;
+                    <input type="radio" name="gender" value="Female" {% if data.gender == "Female" %}checked{% endif %}> Female &nbsp;
+                    <input type="radio" name="gender" value="Other" {% if data.gender == "Other" %}checked{% endif %}> Other
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>District</label>
+                    <input type="text" name="district" class="form-control" value="{{ data.district }}">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select name="availability" class="form-control">
+                        <option {% if data.availability == "Available" %}selected{% endif %}>Available</option>
+                        <option {% if data.availability == "Not Available" %}selected{% endif %}>Not Available</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Upload Profile Image <small class="text-muted">(leave empty to keep current)</small></label>
+                    {% if data.image %}
+                    <div style="margin-bottom:8px;">
+                        <img src="{{ data.image.url }}" width="60" style="border-radius:50%; border:2px solid #ccc;">
+                        <small class="text-muted"> Current image</small>
+                    </div>
+                    {% endif %}
+                    <input type="file" name="image" class="form-control">
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea name="address" class="form-control" rows="3">{{ data.address }}</textarea>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-action">
+            <button type="button" class="btn btn-success" onclick="confirmUpdate()">Update Donor</button>
+            <a href="{% url 'view_donor' %}" class="btn btn-danger" onclick="return confirmCancel(event, this.href)">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmUpdate() {
+        const form = document.getElementById('editDonorForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        // Phone number validation - must be 10 digits
+        const phone = document.querySelector('input[name="phone"]').value.trim();
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!phoneRegex.test(phone)) {
+            Swal.fire({
+                title: 'Invalid Phone Number!',
+                text: 'Phone number must be exactly 10 digits.',
+                icon: 'error',
+                confirmButtonColor: '#e74c3c'
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: 'Update Donor?',
+            text: 'Are you sure you want to save these changes?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#27ae60',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Update!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Updating...',
+                    text: 'Please wait.',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+                form.submit();
+            }
+        });
+    }
+
+    function confirmCancel(e, url) {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Cancel Editing?',
+            text: 'Any unsaved changes will be lost.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Cancel!',
+            cancelButtonText: 'Keep Editing'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+        return false;
+    }
+</script>
+</body>
+</html>
+{% endblock %}

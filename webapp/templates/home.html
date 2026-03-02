@@ -1,0 +1,366 @@
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Life Line | Home</title>
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans|Open+Sans|Raleway" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'blood/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'blood/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'blood/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'blood/css/testimonials.css' %}">
+    <link rel="stylesheet" href="{% static 'blood/css/flexslider.css' %}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</head>
+<body id="top" data-spy="scroll">
+
+    <!-- Top Bar -->
+    <header id="home">
+        <section class="top-nav hidden-xs life_topbar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="top-left" style="padding:10px;">
+                            <ul>
+                                <li><a href="{% url 'contact' %}"><i class="fa fa-envelope"></i> Contact us</a></li>
+                                <li><a href="#"><i class="fa fa-phone"></i><span class="phone"> +91 12345 67890</span></a></li>
+                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="top-right" style="padding:10px; text-align:right;">
+                            {% if request.session.username %}
+                            <a href="{% url 'user_logout' %}" style="color:white;">
+                                <i class="fa fa-user"></i> Welcome {{ request.session.username }} / Logout
+                            </a>
+                            {% else %}
+                            <a href="{% url 'Sign_in' %}" style="color:white;">
+                                <i class="fa fa-user"></i> Login
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Nav -->
+        <div id="main-nav">
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header">
+                        <a href="{% url 'home' %}" class="navbar-brand">🩸 Life Line</a>
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#ftheme">
+                            <span class="sr-only">Toggle</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <div class="navbar-collapse collapse" id="ftheme">
+                        <ul class="nav navbar-nav navbar-right">
+                            <li class="active"><a href="{% url 'home' %}">Home</a></li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">Blood Groups <span class="caret"></span></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{% url 'filtered_donors' blood_group='A+' %}">A+</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='A-' %}">A-</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='B+' %}">B+</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='B-' %}">B-</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='O+' %}">O+</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='O-' %}">O-</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='AB+' %}">AB+</a></li>
+                                    <li><a href="{% url 'filtered_donors' blood_group='AB-' %}">AB-</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'all_donors' %}">All Donors</a></li>
+                            <li><a href="{% url 'request_blood' %}">Request Blood</a></li>
+                            {% if request.session.username %}
+                            <li><a href="{% url 'my_requests' %}"><i class="fa fa-tint"></i> My Requests</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'about' %}">About</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                            {% if request.session.username %}
+                            <li><a href="{% url 'user_logout' %}" style="color:#c0392b; font-weight:bold;">Logout</a></li>
+                            {% else %}
+                            <li><a href="{% url 'Sign_in' %}">Sign In</a></li>
+                            <li><a href="{% url 'Sign_up' %}" style="background:#c0392b; color:white; border-radius:4px; padding:6px 14px !important;">Sign Up</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div style="background:linear-gradient(135deg,#c0392b,#922b21); padding:80px 0; text-align:center; color:white;">
+        <div class="container">
+            <h1 style="font-size:52px; font-weight:bold; margin-bottom:15px;">🩸 Life Line</h1>
+            <h3 style="font-weight:300; margin-bottom:25px;">Connecting Blood Donors with Those Who Need It Most</h3>
+            <p style="font-size:18px; margin-bottom:30px;">Every donation saves up to 3 lives. Be a hero today.</p>
+            <a href="{% url 'all_donors' %}" class="btn btn-light btn-lg" style="margin-right:15px; font-weight:bold;">Find a Donor</a>
+            <a href="{% url 'request_blood' %}" class="btn btn-warning btn-lg" style="font-weight:bold;">Request Blood</a>
+        </div>
+    </div>
+
+    <!-- Blood Group Filter Cards (like Categories in EasyGrocery) -->
+    <div class="More_about_info" style="padding:40px 0;">
+        <div class="container">
+            <p class="text-center" style="font-size:22px; font-weight:bold;">Search by Blood Group</p>
+            <hr>
+            <div class="row text-center">
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='A+' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#c0392b; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">A+</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='A-' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#922b21; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">A-</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='B+' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#c0392b; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">B+</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='B-' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#922b21; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">B-</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='O+' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#c0392b; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">O+</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='O-' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#922b21; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">O-</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='AB+' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#c0392b; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">AB+</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6" style="margin-bottom:15px;">
+                    <a href="{% url 'filtered_donors' blood_group='AB-' %}" style="text-decoration:none;">
+                        <div class="info_abou_blood" style="background:#922b21; color:white; padding:25px; border-radius:8px;">
+                            <h2 style="font-size:42px; margin:0; color:white;">AB-</h2>
+                            <p style="margin:5px 0 0; color:#fdd;">Find Donors</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Become Donor / Request Blood CTA -->
+    <div style="width:100%;">
+        <div class="col-md-6 become_donor">
+            <div class="col-md-offset-2 col-md-8">
+                <h2>Become a Donor</h2>
+                <p class="text-justify">Register as a blood donor and be ready to save lives. Your blood type could be the exact match someone urgently needs right now.</p>
+                <div class="pull-center">
+                    <a href="{% url 'Sign_up' %}" class="join_now" style="display:inline-block; padding:10px 25px; text-decoration:none;">Register Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 make_donation">
+            <div class="col-md-offset-2 col-md-8">
+                <h2>Need Blood?</h2>
+                <p class="text-justify" style="color:white;">Submit a blood request and we will connect you with available donors in your area as quickly as possible.</p>
+                <div class="pull-center">
+                    <a href="{% url 'request_blood' %}" class="donate_now" style="display:inline-block; padding:10px 25px; text-decoration:none;">Request Blood</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <!-- Available Donors (like Latest Products in EasyGrocery) -->
+    <div style="padding:40px 0; background:#f9f9f9;">
+        <div class="container">
+            <p class="text-center" style="font-size:22px; font-weight:bold;">Available Donors</p>
+            <hr>
+            <div class="row">
+                {% for i in available_donors %}
+                <div class="col-md-3 col-sm-6" style="margin-bottom:25px;">
+                    <div style="background:white; border:1px solid #ddd; border-radius:8px; padding:20px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                        {% if i.image %}
+                        <img src="{{ i.image.url }}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+                        {% else %}
+                        <div style="width:80px; height:80px; border-radius:50%; background:#c0392b; margin:0 auto 10px; line-height:80px; font-size:32px; text-align:center;">🩸</div>
+                        {% endif %}
+                        <h4 style="margin:5px 0;">{{ i.name }}</h4>
+                        <span style="background:#c0392b; color:white; padding:4px 14px; border-radius:20px; font-weight:bold; font-size:16px;">{{ i.blood_group }}</span>
+                        <p style="margin-top:10px; color:#666;"><i class="fa fa-map-marker" style="color:#c0392b;"></i> {{ i.district|default:"N/A" }}</p>
+                        <p style="color:#27ae60; font-size:13px;"><i class="fa fa-check-circle"></i> {{ i.availability }}</p>
+                        <a href="{% url 'single_donor' donor_id=i.id %}" class="btn_read_more" style="display:inline-block; margin-top:5px;">View Details</a>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-muted" style="width:100%;">No available donors at the moment. <a href="{% url 'Sign_up' %}">Be the first!</a></p>
+                {% endfor %}
+            </div>
+            <div class="text-center" style="margin-top:20px;">
+                <a href="{% url 'all_donors' %}" class="btn btn-danger btn-lg">View All Donors</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Donate Section -->
+    <div class="get_well_soon">
+        <div class="container">
+            <p class="text-center" style="font-size:22px; font-weight:bold;">Why Donate Blood?</p>
+            <hr>
+            <div class="col-md-3">
+                <div class="get_well_soon_sec">
+                    <br>
+                    <span class="back_icon5 pull-center" style="margin-top:100px;"></span>
+                    <p class="text-white">Save Lives</p>
+                    <div class="get_well_soon_div">
+                        A single donation can save up to 3 lives. Blood cannot be manufactured — only generous donors like you can provide it.
+                        <div class="text-center"><a href="{% url 'Sign_up' %}" class="btn_read_more2" style="display:inline-block;">Donate Now</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="get_well_soon_sec">
+                    <br>
+                    <span class="back_icon6 pull-center" style="height:200px;"></span>
+                    <p class="text-white">Health Benefits</p>
+                    <div class="get_well_soon_div">
+                        Regular blood donation reduces the risk of heart disease and helps your body produce new blood cells, keeping you healthier.
+                        <div class="text-center"><a href="{% url 'about' %}" class="btn_read_more2" style="display:inline-block;">Learn More</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="get_well_soon_sec">
+                    <br>
+                    <span class="back_icon7 pull-center" style="height:200px;"></span>
+                    <p class="text-white">Emergency Ready</p>
+                    <div class="get_well_soon_div">
+                        In emergencies, blood banks are the first line of defense. Your donation ensures blood is available when it's needed most.
+                        <div class="text-center"><a href="{% url 'request_blood' %}" class="btn_read_more2" style="display:inline-block;">Request Blood</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="get_well_soon_sec">
+                    <br>
+                    <span class="back_icon8 pull-center" style="height:200px;"></span>
+                    <p class="text-white">Community Hero</p>
+                    <div class="get_well_soon_div">
+                        Be part of a community that cares. Donors are local heroes who help neighbors and families in their darkest hours.
+                        <div class="text-center"><a href="{% url 'Sign_up' %}" class="btn_read_more2" style="display:inline-block;">Join Us</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <h3 class="footer_title">Life Line</h3>
+                <div class="col-md-3">
+                    <div class="footer-heading">
+                        <h3><span>About Us</span></h3>
+                        <p>Life Line is a blood donor management platform connecting donors with those in need. Every drop counts — be a hero today.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">
+                        <h3><span>Quick Links</span></h3>
+                        <ul>
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'all_donors' %}">All Donors</a></li>
+                            <li><a href="{% url 'request_blood' %}">Request Blood</a></li>
+                            <li><a href="{% url 'about' %}">About</a></li>
+                            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">
+                        <h3><span>Emergency</span></h3>
+                        <div class="insta">
+                            <h2>+91 12345 67890</h2>
+                            <p>Available 24/7 for emergency blood requests.</p>
+                            <a href="{% url 'request_blood' %}" class="foooter_button" style="display:inline-block; padding:8px 16px;">Request Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">
+                        <h3><span>Follow Us</span></h3>
+                        <div class="footer_bottom_fa">
+                            <i style="padding:5px;" class="fa fa-facebook"></i>
+                            <i style="padding:5px;" class="fa fa-twitter"></i>
+                            <i style="padding:5px;" class="fa fa-instagram"></i>
+                            <i style="padding:5px;" class="fa fa-youtube"></i>
+                        </div>
+                        <br>
+                        <a href="{% url 'Sign_up' %}" class="foooter_button" style="display:inline-block; padding:8px 16px; margin-top:10px;">Register as Donor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="bottom-footer" class="hidden-xs">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="footer-left">&copy; 2024 🩸 Life Line. All rights reserved.</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer-right">
+                        <ul class="list-unstyled list-inline pull-right">
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'all_donors' %}">Donors</a></li>
+                            <li><a href="{% url 'request_blood' %}">Request</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'blood/js/jquery.min.js' %}"></script>
+    <script src="{% static 'blood/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'blood/js/jquery.flexslider.js' %}"></script>
+</body>
+</html>

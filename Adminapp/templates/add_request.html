@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Blood Request</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body>
+<div class="card-body">
+    <h4 class="card-title">New Blood Request</h4>
+    <form method="POST" action="{% url 'save_request' %}" class="forms-sample" id="addRequestForm">
+        {% csrf_token %}
+        <div class="row">
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <input type="text" name="patient_name" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" name="contact" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Required Blood Group</label>
+                    <select name="blood_group" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Units Required</label>
+                    <input type="number" name="units" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Hospital Name</label>
+                    <input type="text" name="hospital" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>District</label>
+                    <input type="text" name="district" class="form-control">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Request Type</label>
+                    <select name="request_type" class="form-control">
+                        <option>Normal</option>
+                        <option>Emergency</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>Reason / Description</label>
+                    <textarea name="reason" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-action">
+            <button type="button" class="btn btn-success" onclick="confirmSave()">Submit Request</button>
+            <a href="{% url 'view_request' %}" class="btn btn-danger" onclick="return confirmCancel(event, this.href)">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmSave() {
+        const form = document.getElementById('addRequestForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        Swal.fire({
+            title: 'Submit Request?',
+            text: 'Are you sure you want to submit this blood request?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#27ae60',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Submit!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Submitting...',
+                    text: 'Please wait.',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+                form.submit();
+            }
+        });
+    }
+
+    function confirmCancel(e, url) {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Cancel?',
+            text: 'Any unsaved data will be lost.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Cancel!',
+            cancelButtonText: 'Keep Editing'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+        return false;
+    }
+</script>
+</body>
+</html>
+{% endblock %}
